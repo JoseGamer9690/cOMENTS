@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Opiniones de Supervisores</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="dashboard">
+
+        <footer class="firma firma-admin">Creado por Jose Barreras / para cualquier problema mandar un mensaje.</footer>
+
+        <!-- ===== Header ===== -->
+        <div class="dash-header">
+            <h1><span>&#128202;</span> Dashboard de Opiniones</h1>
+            <div class="header-actions">
+                <span class="last-update" id="lastUpdate"></span>
+                <button class="btn-refresh" id="btnRefresh">&#8635; Actualizar</button>
+            </div>
+        </div>
+
+        <!-- ===== Stats Cards ===== -->
+        <div class="stats-grid">
+            <div class="stat-card accent">
+                <div class="stat-icon">&#128172;</div>
+                <div class="stat-value" id="statTotal">—</div>
+                <div class="stat-label">Opiniones totales</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-icon">&#128077;</div>
+                <div class="stat-value" id="statBuenos">—</div>
+                <div class="stat-label">Buenos</div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-icon">&#128078;</div>
+                <div class="stat-value" id="statMalos">—</div>
+                <div class="stat-label">Malos</div>
+            </div>
+            <div class="stat-card blue">
+                <div class="stat-icon">&#128101;</div>
+                <div class="stat-value" id="statSupervisores">—</div>
+                <div class="stat-label">Supervisores</div>
+            </div>
+            <div class="stat-card orange">
+                <div class="stat-icon">&#128197;</div>
+                <div class="stat-value" id="statHoy">—</div>
+                <div class="stat-label">Hoy</div>
+            </div>
+            <div class="stat-card accent">
+                <div class="stat-icon">&#128200;</div>
+                <div class="stat-value" id="statSemana">—</div>
+                <div class="stat-label">Esta semana</div>
+            </div>
+        </div>
+
+        <!-- ===== Charts ===== -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Bueno vs Malo por Supervisor</h3>
+                <div class="chart-container">
+                    <canvas id="chartSupervisores"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>Distribución por Turno</h3>
+                <div class="chart-container">
+                    <canvas id="chartTurnos"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>Bueno vs Malo (General)</h3>
+                <div class="chart-container">
+                    <canvas id="chartTipo"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>Opiniones en los últimos 30 días</h3>
+                <div class="chart-container">
+                    <canvas id="chartTiempo"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Supervisors ===== -->
+        <div class="supervisors-panel">
+            <h3>Gestión de Supervisores</h3>
+            <div class="sup-alert" id="supAlert"></div>
+            <div class="sup-add-row">
+                <input type="text" class="sup-input" id="supInput" placeholder="Nombre del nuevo supervisor">
+                <button class="btn-add" id="btnAdd">Agregar</button>
+            </div>
+            <div class="sup-chips" id="supList">
+                <span class="loading">Cargando...</span>
+            </div>
+        </div>
+
+        <!-- ===== Opinions Table ===== -->
+        <div class="opinions-panel">
+            <div class="opinions-toolbar">
+                <h3>Detalle de Opiniones</h3>
+                <div class="toolbar-controls">
+                    <select class="filter-select" id="filterTipo">
+                        <option value="">Bueno / Malo</option>
+                        <option value="bueno">Bueno</option>
+                        <option value="malo">Malo</option>
+                    </select>
+                    <select class="filter-select" id="filterTurno">
+                        <option value="">Todos los turnos</option>
+                        <option value="A">Turno A</option>
+                        <option value="B">Turno B</option>
+                        <option value="C">Turno C</option>
+                        <option value="D">Turno D</option>
+                    </select>
+                    <select class="filter-select" id="filterSupervisor">
+                        <option value="">Todos los supervisores</option>
+                    </select>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Buscar en opiniones...">
+                    <span class="count-badge" id="countBadge">0 resultados</span>
+                    <button class="btn-export" id="btnExport">&#128229; Exportar CSV</button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="ops-table" id="opsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Tipo</th>
+                            <th>Turno</th>
+                            <th>Supervisor</th>
+                            <th>Opinión</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="opsBody">
+                        <tr><td colspan="6" class="loading">Cargando opiniones...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

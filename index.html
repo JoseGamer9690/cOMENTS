@@ -1,0 +1,64 @@
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opinión sobre Supervisor</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="icono-header">&#128221;</div>
+            <h1>Que opinas de tu supervisor</h1>
+            <p class="subtitulo">da tu pinion de tu suprevisr es totalmente anonima y confidencial</p>
+        </header>
+
+        <div id="alerta" class="alerta" style="display:none;"></div>
+
+        <form id="formOpinion" class="form-opinion" novalidate>
+            <div class="campo">
+                <label>Tipo de comentario</label>
+                <div class="tipo-toggle" id="tipoToggle">
+                    <button type="button" class="btn-tipo bueno" data-tipo="bueno">&#128077; Bueno</button>
+                    <button type="button" class="btn-tipo malo" data-tipo="malo">&#128078; Malo</button>
+                </div>
+                <input type="hidden" id="tipo" name="tipo" value="">
+            </div>
+
+            <div class="campo">
+                <label for="turno">Turno</label>
+                <div class="select-wrapper">
+                    <select id="turno" name="turno" required>
+                        <option value="" disabled selected>Selecciona tu turno</option>
+                        <option value="A">Turno A</option>
+                        <option value="B">Turno B</option>
+                        <option value="C">Turno C</option>
+                        <option value="D">Turno D</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="supervisor">Supervisor</label>
+                <div class="select-wrapper">
+                    <select id="supervisor" name="supervisor" required>
+                        <option value="" disabled selected>Cargando supervisores...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="opinion">¿Qué opinas de tu supervisor?</label>
+                <textarea id="opinion" name="opinion" rows="6" placeholder="Que opinas de tu IDL" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar" id="btnEnviar">Enviar</button>
+        </form>
+    </div>
+
+    <footer class="firma">Creado por Jose Barreras / para cualquier problema mandar un mensaje.</footer>
+
+    <script src="js/opinion.js"></script>
+</body>
+</html>
